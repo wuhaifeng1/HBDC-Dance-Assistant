@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## 标识与标语 · Visual credits
+
+项目标识为 **HBDC**。两份 README 中的[双人交谊舞图标](assets/wujian-logo.svg)和[「让交谊舞走进每个人的生活」行楷标语](assets/tagline-xingkai.svg)均来自舞会见 / SongList，沿用原图。原有权利归相应权利人，项目代码的 GPL 许可不涵盖这两项素材。
+
+**HBDC** identifies this project. The dance icon and the calligraphic slogan in both READMEs come from 舞会见 / SongList. Both are reproduced unchanged and remain the property of their respective rights holders. The code license does not cover these two assets.
+
 ## 借鉴的算法与资料 · Methods and references
 
 这些资料帮助设计分析流程。这里列的是方法出处，随包组件另列于下表。  

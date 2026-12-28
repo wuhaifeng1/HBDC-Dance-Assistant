@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>舞会见 · 双人交谊舞</title>
+  <defs>
+    <linearGradient id="bg" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#192E5A"/>
+      <stop offset="55%" stop-color="#22427A"/>
+      <stop offset="100%" stop-color="#2B5598"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect width="512" height="512" rx="115"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <!-- Two circular heads: left pure white, right champagne gold -->
+    <circle cx="207" cy="107" r="25.5" fill="#FFFFFF"/>
+    <circle cx="305" cy="107" r="25.5" fill="#E2BE6F"/>
+
+    <!-- Ribbon 1: Upper-right arch & diagonal embrace (stops cleanly before main S-curve) -->
+    <path d="M225 215 L283 166 C302 150 337 161 337 194 C337 215 322 228 304 238"
+          stroke="#FFFFFF" stroke-width="25" stroke-linecap="butt" stroke-linejoin="round"/>
+
+    <!-- Ribbon 2: Lower-left cradle arc (starts cleanly below S-curve, stops cleanly before stem) -->
+    <path d="M188 250 C166 276 168 318 196 340 C210 351 228 356 244 358"
+          stroke="#FFFFFF" stroke-width="25" stroke-linecap="butt"/>
+
+    <!-- Ribbon 3: Main S-ribbon (left arch sweeping through center into lower-right loop) -->
+    <path d="M234 172 C214 152 175 161 175 194 C175 228 212 240 256 250 C306 261 338 276 338 307 C338 339 306 356 266 359"
+          stroke="#FFFFFF" stroke-width="25" stroke-linecap="butt"/>
+
+    <!-- Ribbon 4: Vertical treble-clef J-stem & curled tail -->
+    <path d="M266 280 L266 382 C266 408 248 422 226 422 C214 422 206 417 206 408"
+          stroke="#FFFFFF" stroke-width="25" stroke-linecap="butt"/>
+    <circle cx="211" cy="407" r="15" fill="#FFFFFF"/>
+  </g>
+</svg>

@@ -1,6 +1,17 @@
-# Dance Assistant · 舞会助手
+<p align="center">
+  <img src="assets/wujian-logo.svg" alt="舞会见 · 双人交谊舞" width="88">
+</p>
+<h1 align="center">HBDC · Dance Assistant</h1>
+<p align="center">
+  <img src="assets/tagline-xingkai.svg" alt="让交谊舞走进每个人的生活" width="355">
+</p>
+<p align="center">Bringing ballroom dance into everyday life for everyone.</p>
 
 [简体中文](README.md) · English · [Credits](THIRD_PARTY.md)
+
+**[Download for Windows x64](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest)** · [SHA-256](SHA256SUMS)
+
+Select the EXE under **Assets**. The download is database-free. Your reviewed library stays on your computer.
 
 Turn a folder of dance tracks into a playlist with a projection view. The app estimates beats, aligns lyrics, and highlights words and beat positions in a local browser. A separate review page helps you locate passages to check by ear before saving a track to your library. The Windows interface is in Chinese.
 

@@ -30,3 +30,6 @@
 *.ogg
 *.lrc
 .env*
+!/assets/
+!/assets/wujian-logo.svg
+!/assets/tagline-xingkai.svg

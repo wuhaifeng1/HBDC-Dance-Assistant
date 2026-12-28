@@ -1,6 +1,16 @@
-# 舞会助手
+<p align="center">
+  <img src="assets/wujian-logo.svg" alt="舞会见 · 双人交谊舞" width="88">
+</p>
+<h1 align="center">HBDC · 舞会助手</h1>
+<p align="center">
+  <img src="assets/tagline-xingkai.svg" alt="让交谊舞走进每个人的生活" width="355">
+</p>
 
 简体中文 · [English](README.en.md) · [组件与致谢](THIRD_PARTY.md)
+
+**[下载 Windows x64 版](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest)** · [SHA-256](SHA256SUMS)
+
+在 **Assets** 下选择 EXE。下载包不含舞曲数据库，你的曲库由本机独立建立。
 
 舞会助手把一场舞会的音频整理成可播放的歌单。它分析节拍、对齐歌词，生成带有曲名、拍位和逐字歌词的浏览器投屏页。工作人员可以先在核对页找出可疑段落，回听后再决定哪些结果值得存入自己的曲库。
 
