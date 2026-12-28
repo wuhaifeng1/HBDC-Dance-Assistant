@@ -32,4 +32,5 @@
 .env*
 !/assets/
 !/assets/wujian-logo.svg
+!/assets/wujian.ico
 !/assets/tagline-xingkai.svg

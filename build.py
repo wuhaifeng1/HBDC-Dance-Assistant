@@ -14,6 +14,7 @@ def compile_stub(tmp, name, files, manifest=False):
     compiler = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
     output = tmp / (name + ".exe")
     args = [str(compiler), "/nologo", "/target:winexe", "/optimize+", "/codepage:65001",
+            "/win32icon:" + str(HERE / "assets/wujian.ico"),
             "/platform:anycpu", "/reference:System.Windows.Forms.dll",
             "/reference:System.IO.Compression.dll", "/reference:System.Drawing.dll",
             "/reference:System.Web.Extensions.dll", "/out:" + str(output)]
