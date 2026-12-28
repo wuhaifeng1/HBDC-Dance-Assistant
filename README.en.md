@@ -1,7 +1,12 @@
 <p align="center">
   <img src="assets/wujian-logo.svg" alt="舞会见 · 双人交谊舞" width="88">
 </p>
-<h1 align="center">HBDC · Dance Assistant</h1>
+<h1 align="center">Dance Assistant</h1>
+<p align="center">
+  <strong>HUST Ballroom Dancing Club (HBDC)</strong><br>
+  Huazhong University of Science and Technology<br>
+  华中科技大学国际标准交谊舞俱乐部
+</p>
 <p align="center">
   <img src="assets/tagline-xingkai.svg" alt="让交谊舞走进每个人的生活" width="355">
 </p>

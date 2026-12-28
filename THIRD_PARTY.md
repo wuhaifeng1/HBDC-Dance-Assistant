@@ -4,9 +4,9 @@
 
 ## 标识与标语 · Visual credits
 
-项目标识为 **HBDC**。两份 README 中的[双人交谊舞图标](assets/wujian-logo.svg)和[「让交谊舞走进每个人的生活」行楷标语](assets/tagline-xingkai.svg)均来自舞会见 / SongList，沿用原图。原有权利归相应权利人，项目代码的 GPL 许可不涵盖这两项素材。
+**HBDC** 是[华中科技大学国际标准交谊舞俱乐部](https://ese.hust.edu.cn/info/1047/3014.htm)的简称。两份 README 中的[双人交谊舞图标](assets/wujian-logo.svg)和[「让交谊舞走进每个人的生活」行楷标语](assets/tagline-xingkai.svg)均来自舞会见 / SongList，沿用原图。原有权利归相应权利人，项目代码的 GPL 许可不涵盖这两项素材。
 
-**HBDC** identifies this project. The dance icon and the calligraphic slogan in both READMEs come from 舞会见 / SongList. Both are reproduced unchanged and remain the property of their respective rights holders. The code license does not cover these two assets.
+**HBDC** stands for the [HUST Ballroom Dancing Club](https://english.hust.edu.cn/info/1105/3555.htm) at Huazhong University of Science and Technology. The dance icon and the calligraphic slogan in both READMEs come from 舞会见 / SongList. Both are reproduced unchanged and remain the property of their respective rights holders. The code license does not cover these two assets.
 
 ## 借鉴的算法与资料 · Methods and references
 
