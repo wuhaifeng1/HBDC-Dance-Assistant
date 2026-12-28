@@ -48,20 +48,34 @@
 
 如已有兼容的曲库，请关闭助手，备份数据库，再将 `舞曲数据库.db` 放入助手所在文件夹。对外分享软件时，建议只提供[发布页链接](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest)，将曲库、音频和含有场次资料的投屏文件留在本地。
 
----
+## 3 开发者说明
 
-<details>
-<summary>附录　处理流程与源码构建</summary>
+### 3.1 处理流程
 
 [导入歌单](src/core/flow.py)后先查[本地曲库](src/core/dance_store.py)，对未命中的录音进行[节拍分析](src/core/beat_model.py)和[歌词校时](src/core/ctc_clock.py)。[投屏页](src/core/投屏/projection.js)按音频播放进度更新拍位和歌词。
 
-在 Windows x64 上准备 Python 3.11+ 和 .NET Framework 4.x 的 C# 编译器。从 [Releases](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases) 下载与源码同版本的 EXE，重命名为 `舞会助手.exe`，放到 `build.py` 旁边。构建脚本按[依赖清单](src/runtime.json)从中读取运行库和模型。在项目根目录打开 PowerShell，运行以下命令。
+### 3.2 源码构建与测试
+
+在 64 位 Windows 系统上安装 Python 3.11 或更高版本，并准备 .NET Framework 4.x 的 C# 编译器。
+
+从[发布页](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases) 下载与源码同版本的 EXE，重命名为 `舞会助手.exe`，放到 `build.py` 旁边。构建脚本按[依赖清单](src/runtime.json)从中读取运行库和模型。
+
+在项目根目录打开 PowerShell，依次执行以下命令，构建程序并测试离线处理、投屏和曲库读写功能。
 
 ```powershell
 python -X utf8 build.py
 python -X utf8 smoke_test.py ".\build\舞会助手.exe"
 ```
 
-</details>
+## 4 借鉴项目与致谢
 
-[开源许可](LICENSE) · [参考项目与致谢](THIRD_PARTY.md)
+| 项目 | 用途 |
+| --- | --- |
+| [Beat This!](https://github.com/CPJKU/beat_this) | 检测节拍和每小节的第一拍。 |
+| [SenseVoice](https://github.com/FunAudioLLM/SenseVoice)、[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | 在本地识别人声，辅助定位歌词。 |
+| [lyric-align](https://github.com/xycld/lyric-align)、[torchaudio](https://docs.pytorch.org/audio/stable/tutorials/forced_alignment_tutorial.html) | 参考其对齐方法，确定每句歌词的演唱时间。 |
+| [Sync Toolbox](https://github.com/groupmm/synctoolbox) | 参考其音频同步方法，校对重复段落的时间。 |
+| [Essentia](https://essentia.upf.edu/reference/std_SingleBeatLoudness.html)、[librosa](https://librosa.org/doc/latest/generated/librosa.onset.onset_strength.html) | 参考其音频分析方法，判断每一拍的强弱。 |
+| [OpenCC](https://github.com/BYVoid/OpenCC) | 使用其词典进行歌词简繁转换。 |
+
+感谢舞会见（SongList）提供的舞会歌单设计参考。页首图标和标语均来自舞会见。更多来源及许可见[第三方说明](THIRD_PARTY.md)和[项目许可证](LICENSE)。

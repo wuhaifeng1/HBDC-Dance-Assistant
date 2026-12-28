@@ -50,20 +50,34 @@ To save reviewed timing, click “导出精核 Skill” (Export review skill) in
 
 If you already have a compatible library, close the app, back up the database and place `舞曲数据库.db` in the application folder. To share the software, send the [release page](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest) and keep your database, recordings and event files private.
 
----
+## 3. Developer guide
 
-<details>
-<summary>Appendix. Processing and building from source</summary>
+### 3.1 Processing workflow
 
 The [importer](src/core/flow.py) checks the [local library](src/core/dance_store.py) before running [beat detection](src/core/beat_model.py) and [lyric alignment](src/core/ctc_clock.py) on unmatched recordings. The [projection page](src/core/投屏/projection.js) follows the audio clock.
 
-On Windows x64, use Python 3.11+ and the .NET Framework 4.x C# compiler. Download the EXE matching your source version from [Releases](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases), rename it to `舞会助手.exe` and place it next to `build.py`. The build reads runtimes and models from the EXE using the [dependency manifest](src/runtime.json). Run these commands in PowerShell from the repository root.
+### 3.2 Building and testing
+
+On Windows x64, use Python 3.11+ and the .NET Framework 4.x C# compiler.
+
+Download the EXE matching your source version from [Releases](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases), rename it to `舞会助手.exe` and place it next to `build.py`. The build reads runtimes and models from the EXE using the [dependency manifest](src/runtime.json).
+
+From the repository root, run the following commands in PowerShell to build the app and test offline processing, projection and library access.
 
 ```powershell
 python -X utf8 build.py
 python -X utf8 smoke_test.py ".\build\舞会助手.exe"
 ```
 
-</details>
+## 4. Projects and acknowledgments
 
-[License](LICENSE) · [References and acknowledgments](THIRD_PARTY.md)
+| Project | Contribution |
+| --- | --- |
+| [Beat This!](https://github.com/CPJKU/beat_this) | Detects beats and the first beat of each bar. |
+| [SenseVoice](https://github.com/FunAudioLLM/SenseVoice) and [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Recognize vocals locally to help time the lyrics. |
+| [lyric-align](https://github.com/xycld/lyric-align) and [torchaudio](https://docs.pytorch.org/audio/stable/tutorials/forced_alignment_tutorial.html) | Informed the method for aligning each lyric line with the recording. |
+| [Sync Toolbox](https://github.com/groupmm/synctoolbox) | Informed timing checks across repeated passages. |
+| [Essentia](https://essentia.upf.edu/reference/std_SingleBeatLoudness.html) and [librosa](https://librosa.org/doc/latest/generated/librosa.onset.onset_strength.html) | Guided the analysis of beat strength. |
+| [OpenCC](https://github.com/BYVoid/OpenCC) | Provides dictionaries for converting between simplified and traditional Chinese. |
+
+The playlist design draws on 舞会见 (SongList), the source of the icon and slogan above. See the [third-party notices](THIRD_PARTY.md) and [project license](LICENSE) for details.
