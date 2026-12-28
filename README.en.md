@@ -14,52 +14,55 @@
 
 [简体中文](README.md) · English · [Credits](THIRD_PARTY.md)
 
-**[Download for Windows x64](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest)** · [SHA-256](SHA256SUMS)
+## About
 
-Select the EXE under **Assets**. The download is database-free. Your reviewed library stays on your computer.
+Dance Assistant turns a folder of music into a playlist for a ballroom dance event on Windows. It detects beats and aligns lyrics, then shows the track title, beats and lyrics in sync with playback in your browser.
 
-Turn a folder of dance tracks into a playlist with a projection view. The app estimates beats, aligns lyrics, and highlights words and beat positions in a local browser. A separate review page helps you locate passages to check by ear before saving a track to your library. The Windows interface is in Chinese.
+## Quick start
 
-## First run
+The app uses Chinese button labels. Follow the labels in bold below.
 
-1. Put **舞会助手.exe** in its own writable folder on 64-bit Windows. No separate Python installation is needed to run the app. Use a modern browser with local audio support.
-2. Select one event folder or ZIP. MP3, WAV, FLAC, OGG and SongList v1 projects are supported. For a plain folder, number tracks 01, 02, 03 to control filename order. You can place a matching LRC file beside each recording.
-3. Choose **完整处理** (full processing). Matching starts offline by default. Enabling **联网匹配歌词** may send track names, artists, albums, search terms or public track IDs to external services. A track can still display beats without reliable lyrics.
-4. Choose **核对词与拍** (review) or double-click **舞会投屏.exe** in the event folder. Select a track, start playback and switch to full screen. When moving an event to another machine, copy the entire folder and preserve the original audio paths relative to it.
+1. **Download** the [Windows x64 app](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest/download/HBDC-Dance-Assistant.exe). Save it in its own writable folder and double-click it. No Python installation is needed.
+2. **Prepare your tracks.** Put the audio files in one folder and number them in playback order, such as `01 Waltz.mp3` and `02 Rumba.mp3`. If you have lyrics, save them alongside the matching track as `01 Waltz.lrc`.
+3. **Import the playlist.** Drag the folder or ZIP into the app, or click **选文件夹** (folder) or **选 ZIP 文件** (ZIP).
+4. **Create the player.** Leave **完整处理** (full processing) selected and click **开始处理** (start). When it finishes, click **核对词与拍** to check the timing by ear if needed.
+5. **Play on the big screen.** Click **启动播放器** (launch player). In your browser, choose a track at the top, press play at the bottom, then click **全屏** (full screen). Press `Esc` to exit full screen.
 
-The projector renders local HTML on demand. Use the top bar to select tracks and the bottom controls to pause, seek and skip. In full screen, move the pointer to the top or bottom to reveal the controls. Press Esc to exit. Test your browser with OGG and FLAC before a live event.
+**Using another computer?** Click **定位文件** (locate file), copy the entire event folder including the audio, then double-click `舞会投屏.exe` on the other computer.
 
-## Bring your own library
+<details>
+<summary>Which formats work? What if I have no lyrics?</summary>
 
-| Action | What happens |
-| --- | --- |
-| Process an event for the first time | No database is required. Automatic analysis produces a projection and a cache. The draft stays out of the reviewed library. |
-| Save your first review | Choose **导出精核 Skill**. Follow the [review guide in Chinese](src/core/skills/dance-track-review/SKILL.md) to prepare, check and publish with `review.py publish`. A successful first submission creates `舞曲数据库.db` beside the assistant and updates the current event. |
-| Process the same recording again | The app looks up the audio SHA-256 and dance type. A different recording with the same title is analyzed separately. |
-| Switch libraries | Put a separate copy of the assistant in another folder. To reuse a compatible library, close the app, back up the file and put it beside the second executable under the fixed name `舞曲数据库.db`. |
+The app reads MP3, WAV, FLAC, OGG and SongList v1 projects. Test FLAC and OGG playback in the browser you plan to use at the event.
 
-There is no server configuration. Avoid creating a blank file or renaming an unrelated database. Only the current event is updated at submission. Run full processing again for other events. If versions conflict, retain your changes, refresh, then prepare and reconcile a new draft. A verified write confirms consistency. Check the actual timing by ear.
+Processing runs offline by default. To look up lyrics online, select **联网匹配歌词** before starting step 4. This may send titles, artists, albums, search terms or song IDs to third-party services. Beats still appear when no lyrics match.
 
-**Keep event files private.** The generated projector contains event metadata, lyrics and fingerprints. Review pages and drafts may contain local paths. Exclude audio, databases, workspaces and caches under `%LOCALAPPDATA%\DanceAssistant` from any distribution. Decide what to share before using an external model to review drafts.
+</details>
 
-## How it works
+<details>
+<summary>How do I create or reuse a local library?</summary>
 
-- [Ingestion and scheduling](src/core/flow.py) read the project, look up reviewed tracks, analyze unmatched recordings, and revisit uncertain passages.
-- [Beat analysis](src/core/beat_model.py) uses Beat This! predictions, dance type, meter and local energy. [Vocal timing](src/core/ctc_clock.py) provides alignment evidence. Review edits, backing vocals and version mismatches manually.
-- [SQLite storage](src/core/dance_store.py) holds reviewed results. [Track submission](src/core/studio.py) checks the recording, revision and draft, updates the event and reads it back.
-- [Projection](src/core/投屏/projection.js) follows the audio clock. The app reads SongList projects and uses an independent renderer. It does not bundle the SongList player or its themes.
+The download includes no database. You can process an event immediately. Automatic results stay out of your reviewed library until you submit them.
 
-## Build and test
+- **Create a library.** Click **导出精核 Skill** at the top right. Follow the [track review guide in Chinese](src/core/skills/dance-track-review/SKILL.md) to check and submit your first track. The app creates `舞曲数据库.db` next to the assistant.
+- **Reuse a library.** Close the app, back up your compatible database and place `舞曲数据库.db` next to the assistant. The next **完整处理** run reuses reviews for the same recording and dance style.
 
-Use Windows x64, Python 3.11 or later and the .NET Framework 4.x C# compiler. Place the matching **舞会助手.exe** next to this file and run in PowerShell.
+Share the [Releases link](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest) when distributing the app. Generated players, review pages and drafts can contain lyrics, audio fingerprints or local paths. Keep them private along with your recordings, database and caches.
+
+</details>
+
+<details>
+<summary>For developers · Processing, build and test</summary>
+
+The [importer](src/core/flow.py) checks the [local library](src/core/dance_store.py) before running [beat detection](src/core/beat_model.py) and [lyric alignment](src/core/ctc_clock.py) on unmatched recordings. The [projection page](src/core/投屏/projection.js) follows the audio clock.
+
+On Windows x64, use Python 3.11+ and the .NET Framework 4.x C# compiler. Download the EXE matching your source version from [Releases](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases), rename it to `舞会助手.exe` and place it next to `build.py`. The build reads runtimes and models from the EXE using the [SHA-256 manifest](src/runtime.json). Run these commands in PowerShell from the repository root.
 
 ```powershell
 python -X utf8 build.py
 python -X utf8 smoke_test.py ".\build\舞会助手.exe"
 ```
 
-The build compiles both launchers, packages the analysis code, and reads third-party runtimes and models from the matching distribution against a [SHA-256 manifest](src/runtime.json). A source-only checkout requires this binary input for an offline build. Existing output is never overwritten. The smoke test generates synthetic pulses in a temporary directory, runs offline analysis, checks both views, publishes a test record and verifies reuse.
+</details>
 
-## License and credits
-
-Original code is licensed under [GNU GPL v3.0](LICENSE). Third-party code, models, dictionaries and external services retain their individual terms. Thanks to [Beat This!](https://github.com/CPJKU/beat_this), [SenseVoice](https://github.com/FunAudioLLM/SenseVoice), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and [OpenCC](https://github.com/BYVoid/OpenCC). See [credits and sources](THIRD_PARTY.md) for the full breakdown.
+[Releases](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest) · [SHA-256](SHA256SUMS) · [GPL v3.0](LICENSE) · [Open-source and artwork credits](THIRD_PARTY.md)
