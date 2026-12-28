@@ -12,51 +12,52 @@
 </p>
 <p align="center">Bringing ballroom dance into everyday life for everyone.</p>
 
-[简体中文](README.md) · English · [Credits](THIRD_PARTY.md)
+[简体中文](README.md) · English
 
-## About
+## 1. Overview
 
-Dance Assistant turns a folder of music into a playlist for a ballroom dance event on Windows. It detects beats and aligns lyrics, then shows the track title, beats and lyrics in sync with playback in your browser.
+Dance Assistant is a Windows application for preparing and presenting music at ballroom dance events. It organizes recordings into a playlist, detects beats and aligns lyrics with the vocals. During playback, the browser displays the track title, beat positions and lyrics in time with the music.
 
-## Quick start
+The app runs offline by default. The download contains no music database, and you can prepare your first event without setting up a library.
 
-The app uses Chinese button labels. Follow the labels in bold below.
+## 2. Instructions
 
-1. **Download** the [Windows x64 app](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest/download/HBDC-Dance-Assistant.exe). Save it in its own writable folder and double-click it. No Python installation is needed.
-2. **Prepare your tracks.** Put the audio files in one folder and number them in playback order, such as `01 Waltz.mp3` and `02 Rumba.mp3`. If you have lyrics, save them alongside the matching track as `01 Waltz.lrc`.
-3. **Import the playlist.** Drag the folder or ZIP into the app, or click **选文件夹** (folder) or **选 ZIP 文件** (ZIP).
-4. **Create the player.** Leave **完整处理** (full processing) selected and click **开始处理** (start). When it finishes, click **核对词与拍** to check the timing by ear if needed.
-5. **Play on the big screen.** Click **启动播放器** (launch player). In your browser, choose a track at the top, press play at the bottom, then click **全屏** (full screen). Press `Esc` to exit full screen.
+### 2.1 Download and launch the application
 
-**Using another computer?** Click **定位文件** (locate file), copy the entire event folder including the audio, then double-click `舞会投屏.exe` on the other computer.
+[Download Dance Assistant](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest/download/HBDC-Dance-Assistant.exe) on a 64-bit Windows computer. Create a folder where you can save files, move `HBDC-Dance-Assistant.exe` into it and double-click the file. The interface is in Chinese. The instructions below include the labels you will see.
+
+### 2.2 Prepare and import the music
+
+Place all recordings for one event in a single folder. The app sorts tracks by filename, so number them in playback order, for example `01 Waltz.mp3` and `02 Rumba.mp3`. If you have lyrics for the first track, save them as `01 Waltz.lrc` in the same folder.
+
+Drag the folder or a ZIP archive of it into the application window. Check that the displayed name and path are correct. The app accepts MP3, WAV, FLAC and OGG files, as well as SongList v1 projects.
+
+### 2.3 Generate and review the playlist
+
+Select “完整处理” (Full processing) and click “开始处理” (Start). Once processing finishes, click “核对词与拍” (Review lyrics and beats). Listen to the tracks and check whether the lyrics and beat indicators follow the music.
+
+To search for lyrics online, select “联网匹配歌词” (Look up lyrics online) before starting. This may send track titles, artists, albums, search terms or song identifiers to third-party services. The player can still display beats when no lyrics match.
+
+### 2.4 Play music on the event screen
+
+Click “启动播放器” (Launch player). Choose a track at the top of the browser window and press play at the bottom. Check the sound and display, then click “全屏” (Full screen). Press `Esc` to leave full screen.
+
+If you will use another computer at the venue, click “定位文件” (Locate file). Copy the entire event folder, including the recordings and `舞会投屏.exe`, to that computer. Double-click `舞会投屏.exe` to test playback.
+
+### 2.5 Create or reuse a local library (optional)
+
+To save reviewed timing, click “导出精核 Skill” (Export review skill) in the upper right. Follow the [track review guide in Chinese](src/core/skills/dance-track-review/SKILL.md) to check and submit a track. The first successful submission creates `舞曲数据库.db` alongside the application. The app reuses your review when it encounters the same recording and dance style again.
+
+If you already have a compatible library, close the app, back up the database and place `舞曲数据库.db` in the application folder. To share the software, send the [release page](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest) and keep your database, recordings and event files private.
+
+---
 
 <details>
-<summary>Which formats work? What if I have no lyrics?</summary>
-
-The app reads MP3, WAV, FLAC, OGG and SongList v1 projects. Test FLAC and OGG playback in the browser you plan to use at the event.
-
-Processing runs offline by default. To look up lyrics online, select **联网匹配歌词** before starting step 4. This may send titles, artists, albums, search terms or song IDs to third-party services. Beats still appear when no lyrics match.
-
-</details>
-
-<details>
-<summary>How do I create or reuse a local library?</summary>
-
-The download includes no database. You can process an event immediately. Automatic results stay out of your reviewed library until you submit them.
-
-- **Create a library.** Click **导出精核 Skill** at the top right. Follow the [track review guide in Chinese](src/core/skills/dance-track-review/SKILL.md) to check and submit your first track. The app creates `舞曲数据库.db` next to the assistant.
-- **Reuse a library.** Close the app, back up your compatible database and place `舞曲数据库.db` next to the assistant. The next **完整处理** run reuses reviews for the same recording and dance style.
-
-Share the [Releases link](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest) when distributing the app. Generated players, review pages and drafts can contain lyrics, audio fingerprints or local paths. Keep them private along with your recordings, database and caches.
-
-</details>
-
-<details>
-<summary>For developers · Processing, build and test</summary>
+<summary>Appendix. Processing and building from source</summary>
 
 The [importer](src/core/flow.py) checks the [local library](src/core/dance_store.py) before running [beat detection](src/core/beat_model.py) and [lyric alignment](src/core/ctc_clock.py) on unmatched recordings. The [projection page](src/core/投屏/projection.js) follows the audio clock.
 
-On Windows x64, use Python 3.11+ and the .NET Framework 4.x C# compiler. Download the EXE matching your source version from [Releases](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases), rename it to `舞会助手.exe` and place it next to `build.py`. The build reads runtimes and models from the EXE using the [SHA-256 manifest](src/runtime.json). Run these commands in PowerShell from the repository root.
+On Windows x64, use Python 3.11+ and the .NET Framework 4.x C# compiler. Download the EXE matching your source version from [Releases](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases), rename it to `舞会助手.exe` and place it next to `build.py`. The build reads runtimes and models from the EXE using the [dependency manifest](src/runtime.json). Run these commands in PowerShell from the repository root.
 
 ```powershell
 python -X utf8 build.py
@@ -65,4 +66,4 @@ python -X utf8 smoke_test.py ".\build\舞会助手.exe"
 
 </details>
 
-[Releases](https://github.com/wuhaifeng1/HBDC-Dance-Assistant/releases/latest) · [SHA-256](SHA256SUMS) · [GPL v3.0](LICENSE) · [Open-source and artwork credits](THIRD_PARTY.md)
+[License](LICENSE) · [References and acknowledgments](THIRD_PARTY.md)
