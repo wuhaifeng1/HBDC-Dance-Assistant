@@ -1,0 +1,15 @@
+/* Dance projection styles */
+:root{color-scheme:dark;font:18px "Microsoft YaHei",sans-serif;color:#fcfbef;background:#081a26}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(ellipse at 50% 10%,#23495a,transparent 68%)}
+header,footer,section{display:flex;align-items:center;justify-content:center;gap:1.5vw}
+header,footer{padding:2.4vh 4vw}header b{margin-right:auto;color:#9ce5d6;letter-spacing:.16em}
+button,select{background:#153544;color:inherit;font:inherit;border:1px solid #ffffff38;border-radius:.55em;padding:.48em .9em;cursor:pointer}select{max-width:54vw}
+button:hover,select:hover{background:#295160}button:disabled{opacity:.45}audio{width:58vw}
+main{text-align:center;align-self:center;padding:0 4vw}small{color:#b9d7de;font-size:clamp(14px,1.7vw,36px);letter-spacing:.08em}
+h1{font-size:clamp(24px,4.5vw,9vh);margin:1.4vh 0 3vh;line-height:1.2;overflow-wrap:anywhere}
+section b{width:min(6vw,10vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:min(3vw,5vh);color:#bdd2d8;background:#ffffff14}
+section b.on{background:#a2f2dd;color:#082639;box-shadow:0 0 35px #7fffe453}section b.on.strong{background:#ffd48c}
+article{line-height:1.32;font-weight:bold;overflow-wrap:anywhere}p{font-size:min(2.25vw,4vh);color:#afc8d2;margin:2.5vh 0}article div{font-size:min(5vw,8.5vh);white-space:pre-wrap}
+span{background:linear-gradient(90deg,#ffd48c var(--fill,0%),#fff var(--fill,0%));background-clip:text;color:transparent}
+aside{color:#ffc985}html:fullscreen header,html:fullscreen footer{opacity:0}html:fullscreen header:hover,html:fullscreen footer:hover,html:fullscreen footer:focus-within{opacity:1}
+@media(max-width:660px){body{font-size:14px}button,select{padding:.4em}audio{width:54vw}section b{width:11vw;font-size:5vw}article div{font-size:7vw}p{font-size:4vw}}
